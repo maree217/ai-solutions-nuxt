@@ -1,76 +1,70 @@
 <template>
-  <section class="relative overflow-hidden gradient-bg text-white">
+  <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
     <!-- Background Effects -->
-    <div class="absolute inset-0 bg-black/20"></div>
-    <div class="absolute inset-0">
-      <div class="absolute top-0 left-1/4 w-72 h-72 bg-blue-400/20 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-pulse-slow"></div>
-      <div class="absolute top-0 right-1/4 w-72 h-72 bg-purple-400/20 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-pulse-slow" style="animation-delay: 2s;"></div>
-      <div class="absolute -bottom-8 left-1/3 w-72 h-72 bg-pink-400/20 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-pulse-slow" style="animation-delay: 4s;"></div>
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl animate-pulse-slow"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 1s"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] border border-primary/5 rounded-full"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-primary/10 rounded-full"></div>
     </div>
 
-    <div class="relative container mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
-      <div class="text-center max-w-4xl mx-auto">
+    <div class="container-custom relative z-10">
+      <div class="max-w-4xl mx-auto text-center">
         <!-- Badge -->
-        <div class="inline-flex items-center px-4 py-2 rounded-full glass-effect text-sm font-medium mb-8 animate-fade-in">
-          <Icon name="heroicons:sparkles" class="w-4 h-4 mr-2" />
-          Enterprise-Grade Agentic AI
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-8">
+          <span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+          <span class="text-sm font-medium text-primary">AI Systems That Actually Ship</span>
         </div>
 
-        <!-- Main Heading -->
-        <h1 class="text-4xl md:text-6xl font-bold mb-6 animate-slide-up">
-          <span class="bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent">
-            Enterprise-Grade AI
-          </span>
-          in Weeks, Not Months.
+        <!-- Main Headline -->
+        <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6">
+          <span class="text-foreground">Working Systems.</span>
+          <br />
+          <span class="gradient-text">Not Slide Decks.</span>
         </h1>
-        <div class="text-2xl md:text-3xl font-semibold mb-6 text-blue-100">
-          Powered by Microsoft Azure and Copilot.
-        </div>
 
+        <!-- Subheadline -->
+        <p class="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8 text-balance">
+          We build production AI systems in weeks, not months.
+          Direct senior engineering access. No junior pyramid.
+          Outcome-based pricing that aligns our success with yours.
+        </p>
 
-        <!-- Promise Cards -->
-        <div class="grid md:grid-cols-3 gap-6 mb-12 max-w-4xl mx-auto animate-slide-up" style="animation-delay: 0.4s;">
-          <div class="glass-effect rounded-lg p-6 text-center">
-            <Icon name="heroicons:clock" class="w-8 h-8 mx-auto mb-3 text-yellow-400" />
-            <div class="font-semibold">48-Hour Prototype</div>
-            <div class="text-sm text-blue-200">With your actual data</div>
+        <!-- Stats Row -->
+        <div class="flex flex-wrap justify-center gap-8 md:gap-12 mb-10">
+          <div class="text-center">
+            <div class="text-3xl md:text-4xl font-bold text-primary mono">95%</div>
+            <div class="text-sm text-muted-foreground">of AI pilots fail</div>
           </div>
-          <div class="glass-effect rounded-lg p-6 text-center">
-            <Icon name="heroicons:rocket-launch" class="w-8 h-8 mx-auto mb-3 text-green-400" />
-            <div class="font-semibold">2-4 Week Deployment</div>
-            <div class="text-sm text-blue-200">Production-ready systems</div>
-          </div>
-          <div class="glass-effect rounded-lg p-6 text-center">
-            <Icon name="heroicons:shield-check" class="w-8 h-8 mx-auto mb-3 text-blue-400" />
-            <div class="font-semibold">Enterprise Security</div>
-            <div class="text-sm text-blue-200">Microsoft infrastructure</div>
+          <div class="text-center">
+            <div class="text-3xl md:text-4xl font-bold text-foreground mono">Ours ship.</div>
+            <div class="text-sm text-muted-foreground">to production</div>
           </div>
         </div>
 
-        <!-- CTAs -->
-        <div class="flex flex-col sm:flex-row gap-4 justify-center animate-slide-up" style="animation-delay: 0.6s;">
-          <NuxtLink to="/contact" class="btn btn-lg bg-white text-primary hover:bg-gray-100 px-8 py-4 text-lg font-semibold">
-            <Icon name="heroicons:calendar-days" class="w-5 h-5 mr-2" />
-            Schedule Demo
-          </NuxtLink>
-          <NuxtLink to="/solutions" class="btn btn-outline btn-lg border-white text-white hover:bg-white hover:text-primary px-8 py-4 text-lg">
-            <Icon name="heroicons:play-circle" class="w-5 h-5 mr-2" />
-            View Solutions
-          </NuxtLink>
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#contact" class="btn btn-primary btn-xl w-full sm:w-auto glow-intense">
+            <Icon name="ph:calendar-check-bold" class="w-5 h-5 mr-2" />
+            Book a Discovery Call
+          </a>
+          <a href="#methodology" class="btn btn-secondary btn-xl w-full sm:w-auto">
+            <Icon name="ph:play-bold" class="w-5 h-5 mr-2" />
+            See Our Approach
+          </a>
         </div>
 
+        <!-- Trust Signal -->
+        <p class="mt-10 text-sm text-muted-foreground">
+          <Icon name="ph:shield-check-bold" class="w-4 h-4 inline mr-1 text-primary" />
+          No sales pitch. Just a technical conversation about your AI challenges.
+        </p>
       </div>
     </div>
 
-    <!-- Bottom wave -->
-    <div class="absolute bottom-0 left-0 right-0">
-      <svg viewBox="0 0 1440 120" class="w-full h-20 fill-background">
-        <path d="M0,64L48,69.3C96,75,192,85,288,85.3C384,85,480,75,576,64C672,53,768,43,864,48C960,53,1056,75,1152,80C1248,85,1344,75,1392,69.3L1440,64L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z"></path>
-      </svg>
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+      <Icon name="ph:caret-down-bold" class="w-6 h-6 text-muted-foreground" />
     </div>
   </section>
 </template>
-
-<script setup>
-// Any component-specific logic can go here
-</script>

@@ -1,80 +1,92 @@
 <template>
-  <header class="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex h-16 items-center justify-between">
+  <header
+    class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+    :class="scrolled ? 'bg-background/80 backdrop-blur-xl border-b border-border' : 'bg-transparent'"
+  >
+    <div class="container-custom">
+      <nav class="flex items-center justify-between h-16 md:h-20">
         <!-- Logo -->
-        <NuxtLink to="/" class="flex items-center space-x-2">
-          <Icon name="heroicons:cpu-chip" class="h-8 w-8 text-primary" />
-          <span class="text-xl font-bold text-foreground">Enterprise AI</span>
-        </NuxtLink>
+        <a href="#" class="flex items-center gap-2 group">
+          <div class="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-primary flex items-center justify-center glow">
+            <Icon name="ph:hammer-bold" class="w-5 h-5 md:w-6 md:h-6 text-primary-foreground" />
+          </div>
+          <span class="text-lg md:text-xl font-bold">
+            Forge<span class="text-primary">AI</span>
+          </span>
+        </a>
 
         <!-- Desktop Navigation -->
-        <nav class="hidden md:flex items-center space-x-8">
-          <NuxtLink 
-            v-for="item in navigation" 
-            :key="item.name"
-            :to="item.href" 
+        <div class="hidden md:flex items-center gap-8">
+          <a
+            v-for="item in navItems"
+            :key="item.href"
+            :href="item.href"
             class="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
           >
-            {{ item.name }}
-          </NuxtLink>
-        </nav>
+            {{ item.label }}
+          </a>
+        </div>
 
         <!-- CTA Button -->
-        <div class="hidden md:flex items-center space-x-4">
-          <NuxtLink to="/contact" class="btn btn-primary btn-lg">
-            Schedule Demo
-          </NuxtLink>
+        <div class="hidden md:flex items-center gap-4">
+          <a href="#contact" class="btn btn-primary btn-lg">
+            Book Discovery Call
+          </a>
         </div>
 
-        <!-- Mobile menu button -->
-        <button 
-          @click="toggleMobileMenu"
-          class="md:hidden inline-flex items-center justify-center p-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent"
+        <!-- Mobile Menu Button -->
+        <button
+          @click="mobileMenuOpen = !mobileMenuOpen"
+          class="md:hidden p-2 text-muted-foreground hover:text-foreground"
         >
-          <Icon :name="mobileMenuOpen ? 'heroicons:x-mark' : 'heroicons:bars-3'" class="h-6 w-6" />
+          <Icon :name="mobileMenuOpen ? 'ph:x-bold' : 'ph:list-bold'" class="w-6 h-6" />
         </button>
-      </div>
+      </nav>
+    </div>
 
-      <!-- Mobile Navigation -->
-      <div v-show="mobileMenuOpen" class="md:hidden border-t bg-background">
-        <div class="px-2 pt-2 pb-3 space-y-1">
-          <NuxtLink 
-            v-for="item in navigation"
-            :key="item.name"
-            :to="item.href"
-            class="block px-3 py-2 text-base font-medium text-muted-foreground hover:text-foreground hover:bg-accent rounded-md"
-            @click="toggleMobileMenu"
-          >
-            {{ item.name }}
-          </NuxtLink>
-          <div class="px-3 py-2">
-            <NuxtLink to="/contact" class="btn btn-primary w-full">
-              Schedule Demo
-            </NuxtLink>
-          </div>
-        </div>
+    <!-- Mobile Menu -->
+    <div
+      v-show="mobileMenuOpen"
+      class="md:hidden bg-background/95 backdrop-blur-xl border-b border-border"
+    >
+      <div class="container-custom py-4 space-y-4">
+        <a
+          v-for="item in navItems"
+          :key="item.href"
+          :href="item.href"
+          class="block text-sm font-medium text-muted-foreground hover:text-foreground transition-colors py-2"
+          @click="mobileMenuOpen = false"
+        >
+          {{ item.label }}
+        </a>
+        <a href="#contact" class="btn btn-primary w-full" @click="mobileMenuOpen = false">
+          Book Discovery Call
+        </a>
       </div>
     </div>
   </header>
 </template>
 
 <script setup>
+const scrolled = ref(false)
 const mobileMenuOpen = ref(false)
 
-const navigation = [
-  { name: 'Solutions', href: '/solutions' },
-  { name: 'Demos', href: '/demos' },
-  { name: 'About', href: '/about' },
-  { name: 'Contact', href: '/contact' }
+const navItems = [
+  { label: 'The Problem', href: '#problem' },
+  { label: 'Our Approach', href: '#methodology' },
+  { label: 'Services', href: '#services' },
+  { label: 'Results', href: '#results' },
 ]
 
-const toggleMobileMenu = () => {
-  mobileMenuOpen.value = !mobileMenuOpen.value
-}
-
-// Close mobile menu when route changes
-watch(() => useRoute().path, () => {
-  mobileMenuOpen.value = false
+onMounted(() => {
+  window.addEventListener('scroll', handleScroll)
 })
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', handleScroll)
+})
+
+function handleScroll() {
+  scrolled.value = window.scrollY > 50
+}
 </script>

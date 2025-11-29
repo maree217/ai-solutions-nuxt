@@ -1,29 +1,31 @@
 <template>
   <div>
     <HeroSection />
-    <FeaturesSection />
-    <SolutionsPreview />
-    <ProcessSection />
-    <TestimonialsSection />
+    <ProblemSection />
+    <MethodologySection />
+    <ServicesSection />
+    <CredentialsSection />
+    <ResultsSection />
     <CtaSection />
   </div>
 </template>
 
 <script setup>
-// Manual imports to fix auto-import issues
+// Component imports
 import HeroSection from '~/components/HeroSection.vue'
-import FeaturesSection from '~/components/FeaturesSection.vue'
-import SolutionsPreview from '~/components/SolutionsPreview.vue'
-import ProcessSection from '~/components/ProcessSection.vue'
-import TestimonialsSection from '~/components/TestimonialsSection.vue'
+import ProblemSection from '~/components/ProblemSection.vue'
+import MethodologySection from '~/components/MethodologySection.vue'
+import ServicesSection from '~/components/ServicesSection.vue'
+import CredentialsSection from '~/components/CredentialsSection.vue'
+import ResultsSection from '~/components/ResultsSection.vue'
 import CtaSection from '~/components/CtaSection.vue'
 
 // SEO
 useSeoMeta({
-  title: 'Enterprise AI Solutions - Production-Ready Automation',
-  description: 'Deploy production-grade AI automation in days, not months. Built on Microsoft\'s enterprise framework.',
-  ogTitle: 'Enterprise AI Solutions',
-  ogDescription: 'Production-ready multi-agent automation templates built on Microsoft\'s proven enterprise framework',
+  title: 'Forge AI Consulting - Working Systems. Not Slide Decks.',
+  description: 'We build production AI systems in weeks, not months. 95% of AI pilots fail—ours ship. Direct senior engineering access with outcome-based pricing.',
+  ogTitle: 'Forge AI Consulting - Working Systems. Not Slide Decks.',
+  ogDescription: 'We build production AI systems in weeks, not months. Direct senior engineering access. Outcome-based pricing.',
   ogImage: '/og-image.jpg',
   twitterCard: 'summary_large_image'
 })

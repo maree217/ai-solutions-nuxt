@@ -9,5 +9,5 @@
 </template>
 
 <script setup>
-// Add any layout-specific logic here
+// Layout-specific logic
 </script>
